@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Evento — Polo Ticket</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo"><img src="logo.jpg" alt="Polo Ticket" style="height: 56px; width: 56px; object-fit: cover; border-radius: 50%; vertical-align: middle; display: block;" /></a>
+      <nav class="nav-links">
+        <a href="index.html">Explorar Eventos</a>
+        <a href="ingresso.html">Meus Ingressos</a>
+        <a href="produtor.html" class="btn btn-outline btn-sm">Criar Evento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="event-hero">
+      <div class="container event-hero-grid">
+        <img id="evCover" class="event-hero-img" src="" alt="Capa do Evento" />
+        <div class="event-hero-info">
+          <span id="evCat" class="hero-tag">Categoria</span>
+          <h1 id="evTitle">Carregando evento...</h1>
+          <div class="event-meta">
+            <span id="evDate">📅 Data</span>
+            <span id="evLocation">📍 Local e Cidade</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container checkout-layout">
+      <div class="box-card">
+        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">1. Escolha seus Ingressos</h2>
+        <div id="lotesContainer"></div>
+      </div>
+
+      <div class="box-card">
+        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">2. Finalizar Pedido</h2>
+        <form id="checkoutForm">
+          <div class="form-field">
+            <label for="buyerName">Nome Completo (sairá no ingresso)</label>
+            <input type="text" id="buyerName" placeholder="Ex: João da Silva" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="buyerEmail">E-mail</label>
+              <input type="email" id="buyerEmail" placeholder="joao@email.com" required />
+            </div>
+            <div class="form-field">
+              <label for="buyerCpf">CPF</label>
+              <input type="text" id="buyerCpf" placeholder="000.000.000-00" required />
+            </div>
+          </div>
+
+          <!-- Seletor de Forma de Pagamento -->
+          <div class="form-field">
+            <label>Forma de Pagamento</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" id="tabPix" class="btn btn-primary btn-sm" style="justify-content:center;">💠 Pix Instantâneo</button>
+              <button type="button" id="tabCard" class="btn btn-outline btn-sm" style="color:#334155; border-color:#cbd5e1; justify-content:center;">💳 Cartão de Crédito</button>
+            </div>
+          </div>
+
+          <!-- Campos exclusivos do Cartão de Crédito -->
+          <div id="cardFieldsBox" style="display:none; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:14px;">
+            <div class="form-field">
+              <label for="cardHolder">Nome Impresso no Cartão</label>
+              <input type="text" id="cardHolder" placeholder="JOAO DA SILVA" style="text-transform:uppercase;" />
+            </div>
+            <div class="form-field">
+              <label for="cardNumber">Número do Cartão</label>
+              <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+              <div class="form-field">
+                <label for="cardMonth">Mês (MM)</label>
+                <input type="text" id="cardMonth" placeholder="08" maxlength="2" />
+              </div>
+              <div class="form-field">
+                <label for="cardYear">Ano (AAAA)</label>
+                <input type="text" id="cardYear" placeholder="2030" maxlength="4" />
+              </div>
+              <div class="form-field">
+                <label for="cardCvv">CVV</label>
+                <input type="text" id="cardCvv" placeholder="123" maxlength="4" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="buyerPhone">Celular com DDD</label>
+                <input type="text" id="buyerPhone" placeholder="(47) 99999-9999" />
+              </div>
+              <div class="form-field">
+                <label for="buyerCep">CEP da Fatura</label>
+                <input type="text" id="buyerCep" placeholder="89249-000" maxlength="9" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="buyerNum">Número da Residência</label>
+                <input type="text" id="buyerNum" placeholder="120" />
+              </div>
+              <div class="form-field">
+                <label for="cardInstallments">Parcelamento</label>
+                <select id="cardInstallments">
+                  <option value="1">1x à vista</option>
+                  <option value="2">2x no cartão</option>
+                  <option value="3">3x no cartão</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <span>Ingressos</span>
+            <strong id="subtotalVal">R$ 0,00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Taxa de Serviço (8%)</span>
+            <strong id="feeVal">R$ 0,00</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total a Pagar</span>
+            <span id="totalVal">R$ 0,00</span>
+          </div>
+
+          <button type="submit" id="btnBuy" class="btn btn-success btn-lg" style="margin-top: 14px;" disabled>
+            💠 Pagar com Pix Instantâneo
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Pix -->
+  <div id="pixModal" class="pix-modal-backdrop">
+    <div class="pix-modal-card">
+      <span class="hero-tag" style="background:#dcfce7; color:#15803d; border:none;">💠 Pagamento Pix Gerado</span>
+      <h3 style="font-size: 20px; font-weight: 800; margin-top: 8px;">Escaneie o QR Code para pagar</h3>
+      <p style="font-size: 13px; color: #64748b; margin-top: 4px;">Assim que o pagamento for confirmado, seu ingresso será liberado automaticamente.</p>
+
+      <div class="pix-qr-wrap">
+        <img id="pixQrImg" src="" alt="QR Code Pix" width="200" height="200" style="display:block;" />
+      </div>
+
+      <div class="pix-copy-box">
+        <input type="text" id="pixCopyInput" readonly />
+        <button type="button" id="btnCopyPix" class="btn btn-primary btn-sm">Copiar</button>
+      </div>
+
+      <p id="pixStatusText" style="font-size: 13px; font-weight: 700; color: #b45309; margin: 16px 0;">
+        ⏳ Aguardando confirmação do pagamento...
+      </p>
+
+      <a href="ingresso.html" class="btn btn-outline btn-sm" style="color:#334155; border-color:#cbd5e1; width:100%;">
+        Ver em Meus Ingressos
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p style="color:#fff; font-weight:800; font-size:16px; margin-bottom:6px;">🎟️ Polo Ticket</p>
+      <p>© 2026 Polo Ticket — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/evento.js?v=4"></script>
+</body>
+</html>
+

@@ -1,0 +1,10 @@
+[33m227bd2f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Deixa apenas a imagem do logo redondo no cabecalho
+[33mf0ce661[m Adiciona logo redondo ao lado do titulo no cabecalho
+[33mc1f88a4[m[33m ([m[1;33mtag: [m[1;33mv1.0-estavel[m[33m, [m[1;32mbackup-seguro[m[33m)[m Consulta de ingressos otimizada por CPF para alta escala
+[33m692a3a1[m Imagem QR Code PNG direta no ingresso
+[33mec6ecbc[m QR Code de entrada gerado localmente no ingresso
+[33m7f469d3[m Upload de fotos de eventos completo
+[33m7c16450[m Upload de fotos de eventos ativado
+[33m4c03f4f[m Polo Ticket pronto para producao com Pix e Cartao
+[33mbd2356c[m Conexao com Supabase funcionando
+[33md702b95[m Polo Ticket completo com QR Code e Check-in
