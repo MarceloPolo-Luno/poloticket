@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Produtor & Portaria — Polo Ticket</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="Polo Ticket" style="height: 52px; width: 52px; object-fit: cover; border-radius: 50%; display: block;" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Explorar Eventos</a>
+        <a href="ingresso.html">Meus Ingressos</a>
+        <button type="button" id="btnLogout" class="btn btn-outline btn-sm" style="display:none;">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 40px 20px 50px;">
+      <div class="container">
+        <span class="hero-tag">🎛️ Gestão de Eventos & Bilheteria</span>
+        <h1 style="font-size: 32px;">Painel do Produtor</h1>
+        <p>Entre na sua conta ou cadastre-se para publicar eventos e validar ingressos na portaria.</p>
+      </div>
+    </section>
+
+    <!-- Tela de Login e Cadastro -->
+    <section id="loginSection" class="container" style="max-width: 440px; margin: 40px auto;">
+      <div class="box-card">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px;">
+          <button type="button" id="tabLoginMode" class="btn btn-primary btn-sm" style="justify-content:center;">🔑 Entrar</button>
+          <button type="button" id="tabSignupMode" class="btn btn-outline btn-sm" style="color:#334155; border-color:#cbd5e1; justify-content:center;">➕ Criar Conta</button>
+        </div>
+
+        <h2 id="authTitle" style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">Entrar no Painel</h2>
+        <p id="authSubtitle" style="font-size: 13.5px; color: #64748b; margin-bottom: 18px;">Use seu e-mail e senha de organizador.</p>
+
+        <form id="loginForm">
+          <div class="form-field" id="fieldOrgName" style="display:none;">
+            <label for="signupName">Nome do Organizador / Produtora</label>
+            <input type="text" id="signupName" placeholder="Ex: Polo Eventos" />
+          </div>
+          <div class="form-field">
+            <label for="loginEmail">E-mail</label>
+            <input type="email" id="loginEmail" placeholder="organizador@email.com" required />
+          </div>
+          <div class="form-field">
+            <label for="loginPass">Senha (mínimo 6 caracteres)</label>
+            <input type="password" id="loginPass" placeholder="••••••••" minlength="6" required />
+          </div>
+          <button type="submit" id="btnLogin" class="btn btn-primary btn-lg">Entrar no Painel</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Painel Liberado -->
+    <section id="dashboardSection" class="container producer-grid" style="display:none;">
+      <div class="box-card">
+        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 18px;">➕ Publicar Novo Evento</h2>
+        <form id="createEventForm">
+          <div class="form-field">
+            <label for="evTitulo">Nome do Evento / Show</label>
+            <input type="text" id="evTitulo" placeholder="Ex: Luau Sunset Itapoá 2026" required />
+          </div>
+
+          <div class="form-field">
+            <label for="evCategoria">Categoria</label>
+            <select id="evCategoria" required>
+              <option value="Shows">🎤 Shows</option>
+              <option value="Festivais">🎪 Festivais</option>
+              <option value="Eletrônica">🎧 Eletrônica</option>
+              <option value="Teatro & Stand-up">🎭 Teatro & Stand-up</option>
+              <option value="Esportes">⚽ Esportes</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="evDataCalendario">Data do Evento</label>
+              <input type="date" id="evDataCalendario" required />
+            </div>
+            <div class="form-field">
+              <label for="evHoraRelogio">Horário de Início</label>
+              <input type="time" id="evHoraRelogio" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="evLocal">Local / Casa de Shows</label>
+            <input type="text" id="evLocal" placeholder="Ex: Arena Beira-Mar" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="evCidade">Cidade</label>
+              <input type="text" id="evCidade" value="Itapoá" required />
+            </div>
+            <div class="form-field">
+              <label for="evEstado">Estado (UF)</label>
+              <select id="evEstado" required>
+                <option value="SC" selected>Santa Catarina (SC)</option>
+                <option value="PR">Paraná (PR)</option>
+                <option value="SP">São Paulo (SP)</option>
+                <option value="RS">Rio Grande do Sul (RS)</option>
+                <option value="RJ">Rio de Janeiro (RJ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="evImagemFile">Foto de Capa do Evento (Galeria ou Computador)</label>
+            <input type="file" id="evImagemFile" accept="image/*" style="padding: 8px; background: #f8fafc;" />
+            <img id="evPreview" src="" alt="Prévia da capa" style="display:none; width:100%; height:160px; object-fit:cover; border-radius:12px; margin-top:10px; border:1px solid #cbd5e1;" />
+          </div>
+
+          <div class="form-field">
+            <label for="evWallet">Wallet ID Asaas do Produtor (recebe 100% do ingresso no Split)</label>
+            <input type="text" id="evWallet" placeholder="Ex: 7f8a9b0c-1234-5678-90ab-cdef12345678 (Opcional)" />
+          </div>
+
+          <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">🎟️ Lote Principal</h3>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="loteNome">Nome do Lote</label>
+              <input type="text" id="loteNome" value="Pista 1º Lote" required />
+            </div>
+            <div class="form-field">
+              <label for="lotePreco">Valor (R$)</label>
+              <input type="number" id="lotePreco" step="0.01" min="0" placeholder="90.00" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="loteQtd">Quantidade Disponível</label>
+            <input type="number" id="loteQtd" min="1" value="100" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 8px;">
+            🚀 Publicar Evento Agora
+          </button>
+        </form>
+      </div>
+
+      <div class="box-card">
+        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">📷 Check-in / Portaria</h2>
+        <p style="font-size: 13.5px; color: #64748b; margin-bottom: 16px;">
+          Use a câmera do celular para ler o QR Code do cliente ou digite o código manualmente.
+        </p>
+
+        <div style="margin-bottom: 16px;">
+          <button type="button" id="btnToggleCamera" class="btn btn-primary btn-md" style="width:100%; justify-content:center;">
+            📷 Abrir Câmera para Ler QR Code
+          </button>
+          <div id="qrReaderBox" style="display:none; margin-top:12px; border-radius:14px; overflow:hidden; border:2px solid var(--primary);"></div>
+        </div>
+
+        <form id="checkinForm">
+          <div class="form-field">
+            <label for="ticketCodeInput">Ou digite o código do ingresso</label>
+            <input type="text" id="ticketCodeInput" placeholder="PT-XXXXXX" style="text-transform: uppercase; font-family: monospace; font-size: 16px;" required />
+          </div>
+          <button type="submit" class="btn btn-success btn-lg">Validar Entrada</button>
+        </form>
+
+        <div id="checkinResult" class="checkin-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p style="color:#fff; font-weight:800; font-size:16px; margin-bottom:6px;">🎟️ Polo Ticket</p>
+      <p>© 2026 Polo Ticket — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/produtor.js"></script>
+</body>
+</html>

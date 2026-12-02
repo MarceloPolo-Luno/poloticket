@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polo Ticket — Ingressos para Shows, Festivais e Eventos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/supabase.min.js"></script>
+</head>
+<body>
+ <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="Polo Ticket" style="height: 100px; width: 100px; object-fit: cover; border-radius: 50%; display: block;" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Explorar Eventos</a>
+        <a href="ingresso.html">Meus Ingressos</a>
+        <a href="produtor.html" class="btn btn-outline btn-sm">Criar Evento</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-tag">⚡ Ingresso Digital com QR Code Instantâneo</span>
+        <h1>Viva os melhores shows e experiências com o <span>Polo Ticket</span></h1>
+        <p>Compre seus ingressos online com segurança, receba seu QR Code na hora e entre sem filas.</p>
+      </div>
+    </section>
+
+    <div class="search-wrap">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar show, festival, cidade ou casa de eventos..." />
+        <select id="stateSelect">
+          <option value="">🌎 Todos os Estados</option>
+          <option value="SC">Santa Catarina (SC)</option>
+          <option value="PR">Paraná (PR)</option>
+          <option value="SP">São Paulo (SP)</option>
+          <option value="RS">Rio Grande do Sul (RS)</option>
+          <option value="RJ">Rio de Janeiro (RJ)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="container">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="todos">✨ Todos</button>
+        <button class="pill" data-cat="Shows">🎤 Shows</button>
+        <button class="pill" data-cat="Festivais">🎪 Festivais</button>
+        <button class="pill" data-cat="Eletrônica">🎧 Eletrônica</button>
+        <button class="pill" data-cat="Teatro & Stand-up">🎭 Teatro & Stand-up</button>
+        <button class="pill" data-cat="Esportes">⚽ Esportes</button>
+      </div>
+
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p style="color:#fff; font-weight:800; font-size:16px; margin-bottom:6px;">🎟️ Polo Ticket</p>
+      <p>Plataforma oficial de venda de ingressos e gestão de eventos.</p>
+      <p style="margin-top:12px; opacity:0.7;">© 2026 Polo Ticket — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
